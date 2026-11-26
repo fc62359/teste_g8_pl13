@@ -22,6 +22,17 @@ class SimulacaoTest {
     }
 
     @Test
+    void bolaDeveCairQuandoLargada() {
+        Simulacao simulacao = novaSimulacao();
+        Bola bola = simulacao.getBola();
+
+        simulacao.passo(0.1);
+
+        assertTrue(bola.getY() < 4.2, "A bola deveria descer");
+        assertEquals(-0.98, bola.getVy(), EPS);
+    }
+
+    @Test
     void ficaDentroDosLimites() {
         Simulacao simulacao = novaSimulacao();
         for (int i = 0; i < 10; i++) {
